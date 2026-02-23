@@ -1,0 +1,9 @@
+version: "1"
+name: homepage-snapshot
+target:
+  url: https://example.com
+steps:
+  - action: navigate
+    url: https://example.com
+  - action: snapshot
+

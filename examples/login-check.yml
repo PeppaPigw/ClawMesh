@@ -1,0 +1,19 @@
+version: "1"
+name: login-check
+target:
+  url: https://example.com/login
+whitelist:
+  domains: [example.com]
+steps:
+  - action: navigate
+    url: https://example.com/login
+  - action: fill
+    selector: "#email"
+    value: "${CLAWMESH_EMAIL}"
+  - action: fill
+    selector: "#password"
+    value: "${CLAWMESH_PASSWORD}"
+  - action: click
+    selector: "button[type=submit]"
+  - action: snapshot
+

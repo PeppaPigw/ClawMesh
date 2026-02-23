@@ -1,0 +1,11 @@
+{
+  "name": "@clawmesh/agent-browser",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "ClawMesh agent-browser runner (playwright-core, no browser downloads)",
+  "dependencies": {
+    "playwright-core": "1.58.2"
+  }
+}
+

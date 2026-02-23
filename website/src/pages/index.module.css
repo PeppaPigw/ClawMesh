@@ -1,0 +1,38 @@
+.hero {
+  padding: 4rem 0;
+  text-align: center;
+}
+
+.tagline {
+  max-width: 60rem;
+  margin: 1rem auto 0;
+  opacity: 0.9;
+}
+
+.section {
+  padding: 3rem 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+@media (max-width: 996px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+

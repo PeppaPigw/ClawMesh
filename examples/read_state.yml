@@ -1,0 +1,17 @@
+name: read_state
+
+target:
+  url: https://example.com
+
+# Note: GetLocalStorage is Layer C and is disabled by default.
+# To run this job you must enable Layer C (local-only) on the worker.
+whitelist:
+  domains:
+    - example.com
+
+steps:
+  - action: navigate
+    url: https://example.com
+  - action: snapshot
+  - action: get_cookies
+  - action: get_local_storage

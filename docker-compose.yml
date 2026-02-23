@@ -1,0 +1,33 @@
+services:
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - CLAWMESH_HOME=/data
+    volumes:
+      - clawmesh_home:/data
+    # ClawMesh intentionally refuses to bind public interfaces (0.0.0.0).
+    # Using host networking keeps the worker on loopback while remaining reachable.
+    #
+    # Note: `network_mode: host` is supported on Linux. On macOS/Windows (Docker Desktop),
+    # run the worker natively instead.
+    network_mode: host
+
+  cli:
+    build:
+      context: .
+      dockerfile: Dockerfile.cli
+    environment:
+      - CLAWMESH_HOME=/data
+    volumes:
+      - clawmesh_home:/data
+    depends_on:
+      - worker
+    # Keep the CLI on the host network so it can reach the worker on 127.0.0.1.
+    network_mode: host
+    stdin_open: true
+    tty: true
+
+volumes:
+  clawmesh_home: {}

@@ -1,0 +1,50 @@
+name: Bug report
+description: Something isn't working
+title: "[bug] "
+labels: ["bug", "needs-triage"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected instead.
+      placeholder: "When I run `clawmesh ...`, it ... but I expected ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Minimal steps to reproduce the issue.
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / output
+      description: Paste relevant logs. Remove secrets and tokens.
+      render: shell
+
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: clawmesh-worker / clawmesh-cli / @clawmesh/sdk versions
+      placeholder: "worker 0.1.0, cli 0.1.0, sdk 0.1.0"
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: OS
+      multiple: true
+      options:
+        - macOS
+        - Linux
+        - Windows
+

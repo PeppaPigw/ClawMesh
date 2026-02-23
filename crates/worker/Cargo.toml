@@ -1,0 +1,51 @@
+[package]
+name = "clawmesh-worker"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[dependencies]
+axum = { version = "0.7", features = ["macros"] }
+axum-server = { version = "0.7", features = ["tls-rustls"] }
+base64.workspace = true
+clawmesh-types = { path = "../clawmesh-types" }
+dashmap.workspace = true
+directories.workspace = true
+rustls = "0.23"
+rustls-pemfile = "2"
+aes-gcm = "0.10"
+ed25519-dalek.workspace = true
+flate2 = "1"
+rand_core.workspace = true
+scrypt = "0.11"
+hex.workspace = true
+metrics = "0.22"
+metrics-exporter-prometheus = "0.13"
+serde.workspace = true
+serde_json.workspace = true
+serde_yaml.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+time.workspace = true
+tokio.workspace = true
+tokio-stream = { version = "0.1", features = ["sync"] }
+tempfile = "3"
+tower-http = { version = "0.6", features = ["fs"] }
+tracing.workspace = true
+tracing-opentelemetry = { version = "0.32.1", default-features = false }
+tracing-subscriber.workspace = true
+uuid.workspace = true
+hostname = "0.4"
+get_if_addrs = "0.5"
+arc-swap = "1.7"
+http-body-util = "0.1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+opentelemetry = { version = "0.31.0", default-features = false, features = ["trace"] }
+opentelemetry_sdk = { version = "0.31.0", default-features = false, features = ["trace"] }
+opentelemetry-otlp = { version = "0.31.0", default-features = false, features = ["trace", "http-proto", "reqwest-blocking-client"] }
+
+[dev-dependencies]
+tower = "0.5"
+proptest = "1"

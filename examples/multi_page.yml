@@ -1,0 +1,29 @@
+name: multi-page-demo
+
+variables:
+  BASE_URL: https://example.com
+
+target:
+  url: "{{ BASE_URL }}"
+
+# Layer A only: safe read-only flow that can execute immediately.
+steps:
+  - action: navigate
+    url: "{{ BASE_URL }}"
+    timeout: 15000
+
+  - action: snapshot
+
+  - action: get_title
+
+  - action: screenshot
+    full_page: true
+
+  - action: navigate
+    url: "{{ BASE_URL }}/"
+    timeout: 15000
+
+  - action: get_url
+
+  - action: snapshot
+

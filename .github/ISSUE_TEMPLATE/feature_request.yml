@@ -1,0 +1,38 @@
+name: Feature request
+description: Suggest an idea
+title: "[feat] "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / use-case
+      description: What problem are you trying to solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What would you like ClawMesh to do?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Any workarounds or alternatives you tried?
+
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Safety constraints
+      description: ClawMesh is personal-only and security-first. Confirm your feature request aligns.
+      options:
+        - label: This feature does not require public internet exposure by default.
+          required: true
+        - label: This feature preserves Layer A/B/C gatekeeper semantics.
+          required: true
+

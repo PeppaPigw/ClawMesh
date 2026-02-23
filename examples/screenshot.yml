@@ -1,0 +1,10 @@
+version: "1"
+name: homepage-screenshot
+target:
+  url: https://example.com
+steps:
+  - action: navigate
+    url: https://example.com
+  - action: screenshot
+    fullPage: true
+

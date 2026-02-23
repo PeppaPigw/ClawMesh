@@ -1,0 +1,23 @@
+FROM python:3.11-slim
+
+WORKDIR /opt/clawmesh
+
+# Install the CLI and Python SDK from the repo.
+COPY cli ./cli
+COPY sdk-py ./sdk-py
+
+RUN python -m pip install --no-cache-dir --upgrade pip \
+  && python -m pip install --no-cache-dir -e ./cli \
+  && python -m pip install --no-cache-dir -e ./sdk-py
+
+# Match the worker container uid so both containers can share the same volume cleanly.
+RUN useradd -m -u 10001 clawmesh \
+  && mkdir -p /data \
+  && chown -R clawmesh:clawmesh /data
+
+USER clawmesh
+ENV CLAWMESH_HOME=/data
+
+# Keep the container alive so developers can `docker compose exec cli clawmesh ...`.
+CMD ["sleep", "infinity"]
+

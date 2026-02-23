@@ -1,0 +1,16 @@
+version: "1"
+name: quick-snapshot-demo
+
+target:
+  url: https://example.com
+
+steps:
+  - action: navigate
+    url: https://example.com
+    timeout: 15000
+
+  - action: snapshot
+
+  - action: screenshot
+    full_page: true
+

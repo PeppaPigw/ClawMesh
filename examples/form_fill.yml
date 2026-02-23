@@ -1,0 +1,47 @@
+name: form-fill-demo
+
+variables:
+  # Provide defaults via environment variables for convenience:
+  #   export EMAIL="user@example.com"
+  #   export PASSWORD="..."
+  EMAIL: ${EMAIL}
+  PASSWORD: ${PASSWORD}
+  LOGIN_URL: https://app.example.com/login
+
+target:
+  url: "{{ LOGIN_URL }}"
+
+# Layer B requires an explicit domain whitelist.
+whitelist:
+  domains:
+    - app.example.com
+
+# Abort the job on first failure unless a step overrides it.
+continue_on_error: false
+
+steps:
+  - action: navigate
+    url: "{{ LOGIN_URL }}"
+    timeout: 20000
+
+  - action: wait
+    selector: "#email"
+    timeout: 20000
+
+  - action: fill
+    selector: "#email"
+    value: "{{ EMAIL }}"
+    on_error: abort
+
+  - action: fill
+    selector: "#password"
+    value: "{{ PASSWORD }}"
+    on_error: abort
+
+  - action: click
+    selector: "button[type=submit]"
+    on_error: retry(2)
+
+  - action: snapshot
+    on_error: skip
+

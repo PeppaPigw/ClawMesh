@@ -1,0 +1,25 @@
+[package]
+name = "clawmesh-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+serde_json = "1"
+clawmesh-types = { path = "../crates/clawmesh-types" }
+
+[[bin]]
+name = "plan_request"
+path = "fuzz_targets/plan_request.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "commit_request"
+path = "fuzz_targets/commit_request.rs"
+test = false
+doc = false

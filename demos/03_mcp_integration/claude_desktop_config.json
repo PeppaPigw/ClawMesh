@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "clawmesh": {
+      "command": "clawmesh",
+      "args": ["mcp-serve", "--worker", "http://127.0.0.1:9340"],
+      "env": {}
+    }
+  }
+}
+

@@ -1,0 +1,172 @@
+name: CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - run: bash scripts/check_sdk_versions.sh
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test --all
+
+  fuzz:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@nightly
+      - name: Install cargo-fuzz
+        run: cargo install cargo-fuzz --locked
+      - name: Fuzz PlanRequest (60s)
+        run: cargo fuzz run plan_request -- -max_total_time=60
+      - name: Fuzz CommitRequest (60s)
+        run: cargo fuzz run commit_request -- -max_total_time=60
+
+  sdk_ts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: sdk-ts/package-lock.json
+      - run: npm -C sdk-ts ci
+      - run: npm -C sdk-ts run test
+
+  web_ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: |
+            sdk-ts/package-lock.json
+            web-ui/package-lock.json
+      - run: npm -C sdk-ts ci
+      - run: npm -C web-ui ci
+      - run: npm -C web-ui run build
+
+  cli_py:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -U pip
+      - run: python -m pip install -e "cli[dev]"
+      - run: python -m compileall -q cli/clawmesh_cli
+      - run: python -m unittest discover -s cli/tests -p "test_*.py"
+
+  sdk_py:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -U pip
+      - run: python -m pip install -e sdk-py
+      - run: python -m compileall -q sdk-py/clawmesh_sdk
+      - run: python -m unittest discover -s sdk-py/tests -p "test_*.py"
+
+  playwright_e2e:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Chromium
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y chromium-browser || sudo apt-get install -y chromium
+          echo "CLAWMESH_TEST_BROWSER_PATH=$(command -v chromium-browser || command -v chromium)" >> "$GITHUB_ENV"
+      - run: cargo test -p clawmesh-worker -- --ignored
+
+  docker_smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t clawmesh-worker:smoke .
+      - name: Run container and probe /health
+        run: |
+          PORT="$(
+            python - <<'PY'
+          import socket
+          s = socket.socket()
+          s.bind(("127.0.0.1", 0))
+          print(s.getsockname()[1])
+          s.close()
+          PY
+          )"
+          echo "Using port: $PORT"
+          docker run --network host -d --name clawmesh-smoke -e "CLAWMESH_BIND=127.0.0.1:${PORT}" clawmesh-worker:smoke
+          python - <<PY
+          import json
+          import time
+          import urllib.request
+          
+          port = int("${PORT}")
+          url = f"http://127.0.0.1:{port}/health"
+          deadline = time.time() + 15
+          last = None
+          
+          while time.time() < deadline:
+            try:
+              with urllib.request.urlopen(url, timeout=1) as resp:
+                body = resp.read().decode("utf-8")
+              doc = json.loads(body)
+              if doc.get("ok") is True:
+                print("worker healthy")
+                raise SystemExit(0)
+              last = doc
+            except Exception as e:
+              last = str(e)
+            time.sleep(0.25)
+          
+          print("worker did not become healthy:", last)
+          raise SystemExit(1)
+          PY
+      - if: always()
+        run: docker logs clawmesh-smoke || true
+      - if: always()
+        run: docker stop clawmesh-smoke || true
+      - if: always()
+        run: docker rm -f clawmesh-smoke || true
+
+  cross_lang_verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -U pip
+      - run: python -m pip install -e cli
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: sdk-ts/package-lock.json
+      - run: bash scripts/cross_lang_test.sh
+      - run: npm -C sdk-ts run test:integration

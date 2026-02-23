@@ -1,0 +1,36 @@
+{
+  "name": "@clawmesh/sdk",
+  "version": "0.1.0",
+  "description": "ClawMesh Personal TypeScript SDK",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf dist",
+    "test": "npm run build && node --test dist/**/*.test.js",
+    "test:integration": "CLAWMESH_INTEGRATION=1 npm run build && node --test dist/integration.test.js",
+    "docs:typedoc": "typedoc --out ../website/static/api/ts-sdk src/index.ts --tsconfig tsconfig.json"
+  },
+  "dependencies": {
+    "@noble/hashes": "^1.7.0",
+    "@noble/ed25519": "^3.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typedoc": "^0.26.11",
+    "typescript": "^5.6.0"
+  },
+  "overrides": {
+    "minimatch": "^10.2.1"
+  }
+}
