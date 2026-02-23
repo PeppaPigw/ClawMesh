@@ -38,7 +38,7 @@ jobs:
           cp "${BIN}" "${OUT}"
           chmod +x "${OUT}"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: worker-${{ matrix.target }}
           path: dist/*
