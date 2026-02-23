@@ -8,9 +8,7 @@ body:
       value: |
         Please do **not** disclose security vulnerabilities in a public issue.
 
-        Use the channels in SECURITY.md instead:
-        - Email the security contact
-        - Or use GitHub Security Advisories (preferred)
+        Use GitHub Security Advisories (preferred).
 
   - type: textarea
     id: summary
@@ -19,4 +17,3 @@ body:
       description: Brief summary (do not include exploit details here).
     validations:
       required: true
-
