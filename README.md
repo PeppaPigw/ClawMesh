@@ -78,7 +78,7 @@ clawmesh doctor --worker http://127.0.0.1:9340
 
 ## Competitive positioning (security-first)
 
-This table is adapted from `TaskBook.md`.
+This table is a quick positioning snapshot.
 
 | Feature | ClawMesh | Playwright MCP | Browserbase | browser-use | Stagehand |
 |---|:--:|:--:|:--:|:--:|:--:|
