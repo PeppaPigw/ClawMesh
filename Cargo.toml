@@ -10,8 +10,8 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.85"
 license = "MIT"
-repository = "https://github.com/clawmesh/clawmesh"
-homepage = "https://clawmesh.dev"
+homepage = "https://peppapigw.github.io/ClawMesh/"
+repository = "https://github.com/PeppaPigw/ClawMesh"
 
 [workspace.dependencies]
 base64 = "0.22"

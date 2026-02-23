@@ -7,7 +7,7 @@ It is designed for your own laptop(s) + desktop(s) inside a private network/Tail
 hard-coded safety rails, cryptographic evidence, and a 2-phase commit protocol for any
 side-effecting action.
 
-[![CI](https://github.com/clawmesh/clawmesh/actions/workflows/ci.yml/badge.svg)](https://github.com/clawmesh/clawmesh/actions/workflows/ci.yml)
+[![CI](https://github.com/PeppaPigw/ClawMesh/actions/workflows/ci.yml/badge.svg)](https://github.com/PeppaPigw/ClawMesh/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/clawmesh-cli.svg)](https://pypi.org/project/clawmesh-cli/)
 [![npm](https://img.shields.io/npm/v/@clawmesh/sdk.svg)](https://www.npmjs.com/package/@clawmesh/sdk)

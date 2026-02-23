@@ -8,10 +8,10 @@ const config: Config = {
   favicon: "img/logo.svg",
 
   // GitHub Pages settings (replace as needed).
-  url: "https://clawmesh.github.io",
-  baseUrl: "/clawmesh/",
-  organizationName: "clawmesh",
-  projectName: "clawmesh",
+  url: "https://peppapigw.github.io",
+  baseUrl: "/ClawMesh/",
+  organizationName: "PeppaPigw",
+  projectName: "ClawMesh",
 
   onBrokenLinks: "throw",
   trailingSlash: false,
@@ -36,11 +36,11 @@ const config: Config = {
         docs: {
           routeBasePath: "docs",
           sidebarPath: require.resolve("./sidebars.ts"),
-          editUrl: "https://github.com/clawmesh/clawmesh/edit/main/website/",
+          editUrl: "https://github.com/PeppaPigw/ClawMesh/edit/main/website/",
         },
         blog: {
           showReadingTime: true,
-          editUrl: "https://github.com/clawmesh/clawmesh/edit/main/website/",
+          editUrl: "https://github.com/PeppaPigw/ClawMesh/edit/main/website/",
         },
         theme: {
           customCss: require.resolve("./src/css/custom.css"),
@@ -57,7 +57,7 @@ const config: Config = {
         { to: "/docs/api", label: "API", position: "left" },
         { to: "/blog", label: "Blog", position: "left" },
         {
-          href: "https://github.com/clawmesh/clawmesh",
+          href: "https://github.com/PeppaPigw/ClawMesh",
           label: "GitHub",
           position: "right",
         },
@@ -79,7 +79,7 @@ const config: Config = {
           title: "Community",
           items: [
             { label: "Discord (coming soon)", href: "https://example.com" },
-            { label: "GitHub", href: "https://github.com/clawmesh/clawmesh" },
+            { label: "GitHub", href: "https://github.com/PeppaPigw/ClawMesh" },
           ],
         },
       ],

@@ -25,9 +25,9 @@ export default function Home(): JSX.Element {
               Get Started
             </Link>
             <span style={{ display: "inline-block", width: "0.75rem" }} />
-            <Link className="button button--secondary button--lg" href="https://github.com/clawmesh/clawmesh">
-              View on GitHub
-            </Link>
+          <Link className="button button--secondary button--lg" href="https://github.com/PeppaPigw/ClawMesh">
+            View on GitHub
+          </Link>
           </div>
         </div>
       </header>
@@ -204,4 +204,3 @@ const plan = await client.plan({
     </Layout>
   );
 }
-
