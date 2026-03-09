@@ -8,7 +8,7 @@ homepage.workspace = true
 
 [dependencies]
 axum = { version = "0.7", features = ["macros"] }
-axum-server = { version = "0.7", features = ["tls-rustls"] }
+axum-server = { version = "0.8", features = ["tls-rustls"] }
 base64.workspace = true
 clawmesh-types = { path = "../clawmesh-types" }
 dashmap.workspace = true
