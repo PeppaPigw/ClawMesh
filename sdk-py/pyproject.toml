@@ -5,7 +5,7 @@ description = "ClawMesh Python SDK"
 requires-python = ">=3.11"
 dependencies = [
   "httpx>=0.27.0",
-  "cryptography>=42.0.0",
+  "cryptography>=46.0.7",
 ]
 
 [build-system]
