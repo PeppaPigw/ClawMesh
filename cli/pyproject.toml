@@ -24,7 +24,7 @@ clawmesh = "clawmesh_cli.cli:main"
 line-length = 100
 
 [build-system]
-requires = ["setuptools>=70", "wheel"]
+requires = ["setuptools>=82.0.1", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
