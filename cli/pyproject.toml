@@ -15,7 +15,7 @@ dependencies = [
 [project.optional-dependencies]
 diff = ["pillow>=10.0.0"]
 dev = ["hypothesis>=6.0.0"]
-qr = ["qrcode>=7.4.2"]
+qr = ["qrcode>=8.2"]
 
 [project.scripts]
 clawmesh = "clawmesh_cli.cli:main"
