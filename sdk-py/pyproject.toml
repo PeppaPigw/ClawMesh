@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "ClawMesh Python SDK"
 requires-python = ">=3.11"
 dependencies = [
-  "httpx>=0.27.0",
+  "httpx>=0.28.1",
   "cryptography>=42.0.0",
 ]
 
